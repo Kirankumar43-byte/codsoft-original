@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Newsletter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f8f8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+        .banner-subtitle {
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .banner-title {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero with Split Layout */
+        .split-hero {
+            display: table;
+            width: 100%;
+            background: linear-gradient(to right, #f5f3ff 0%, #fff8f0 100%);
+        }
+        .split-hero-left {
+            display: table-cell;
+            width: 50%;
+            padding: 40px 30px;
+            vertical-align: middle;
+        }
+        .split-hero-right {
+            display: table-cell;
+            width: 50%;
+            padding: 40px 30px;
+            text-align: center;
+            vertical-align: middle;
+            background: linear-gradient(135deg, #ff9f43 0%, #ff6b6b 50%, #ee5a6f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .split-hero-right::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+        .split-hero-right::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            bottom: -40px;
+            left: -40px;
+        }
+        .hero-text h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .hero-text p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .icon-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 50px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Features Card Section */
+        .features-container {
+            padding: 50px 30px;
+            background: #ffffff;
+            text-align: center;
+        }
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .features-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+        .features-cards {
+            display: table;
+            width: 100%;
+            margin-bottom: 35px;
+        }
+        .feature-row {
+            display: table;
+            width: 100%;
+        }
+        .feature-card {
+            display: table-cell;
+            width: 50%;
+            padding: 20px;
+            vertical-align: top;
+        }
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fc 100%);
+            padding: 30px 20px;
+            border-radius: 15px;
+            border: 1px solid #eaeaea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 32px;
+        }
+        .icon-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .icon-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .icon-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        .icon-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            display: table;
+            width: 100%;
+            color: white;
+        }
+        .stat-item {
+            display: table-cell;
+            width: 33.33%;
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #f8f9fc;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 1px solid #eaeaea;
+        }
+        .footer-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .footer-message {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .social-icons {
+            margin: 20px 0;
+        }
+        .social-icons a {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 50%;
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            line-height: 34px;
+        }
+        .social-icons a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .unsubscribe-link {
+            font-size: 11px;
+            color: #999;
+            margin-top: 20px;
+        }
+        .unsubscribe-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            .banner-title {
+                font-size: 28px;
+            }
+            .split-hero {
+                display: block;
+            }
+            .split-hero-left, .split-hero-right {
+                display: block;
+                width: 100%;
+            }
+            .feature-card {
+                display: block;
+                width: 100%;
+            }
+            .stat-item {
+                display: block;
+                width: 100%;
+                padding: 15px;
+            }
+            .features-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Banner -->
+        <div class="top-banner">
+            <div class="banner-subtitle">📧 EXCLUSIVE UPDATE</div>
+            <div class="banner-title">Your News Feed</div>
+        </div>
+
+        <!-- Split Hero Section -->
+        <div class="split-hero">
+            <div class="split-hero-left">
+                <div class="hero-text">
+                    <h2>Stay Ahead of the Curve</h2>
+                    <p>Get insights, trends, and updates delivered straight to your inbox. Never miss an important update again.</p>
+                    <a href="#" class="cta-btn">Read Full Story →</a>
+                </div>
+            </div>
+            <div class="split-hero-right">
+                <div class="icon-box">📬</div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-container">
+            <div class="section-badge">💡 WHAT WE OFFER</div>
+            <h2 class="features-title">Powerful Tools<br>for Your Success</h2>
+
+            <div class="features-cards">
+                <div class="feature-row">
+                    <div class="feature-card">
+                        <div class="card">
+                            <div class="card-icon icon-1">⚡</div>
+                            <div class="card-title">Performance Tracking</div>
+                            <div class="card-desc">Monitor your metrics in real-time with our advanced analytics dashboard.</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card">
+                            <div class="card-icon icon-2">📊</div>
+                            <div class="card-title">Smart Analytics</div>
+                            <div class="card-desc">Gain deep insights with our intelligent reporting system and forecasts.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <div class="feature-card">
+                        <div class="card">
+                            <div class="card-icon icon-3">🔐</div>
+                            <div class="card-title">Security First</div>
+                            <div class="card-desc">Enterprise-grade security with end-to-end encryption and protection.</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card">
+                            <div class="card-icon icon-4">🚀</div>
+                            <div class="card-title">Fast Integration</div>
+                            <div class="card-desc">Seamless setup with your favorite tools and platforms in minutes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="cta-btn">Explore All Features</a>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">ACTIVE USERS</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">UPTIME GUARANTEE</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">SUPPORT TEAM</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-icon">✨</div>
+            <div class="footer-message">
+                Thank you for being part of our community!<br>
+                Stay connected for exclusive offers and updates.
+            </div>
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank">f</a>
+                <a href="https://twitter.com" target="_blank">𝕏</a>
+                <a href="https://linkedin.com" target="_blank">in</a>
+                <a href="https://instagram.com" target="_blank">📷</a>
+            </div>
+            <div class="unsubscribe-link">
+                <p>You're receiving this because you subscribed to our newsletter.</p>
+                <a href="#">Manage preferences</a> | <a href="#">Unsubscribe</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
